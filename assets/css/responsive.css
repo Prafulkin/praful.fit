@@ -1,0 +1,418 @@
+/* ============================================================
+   PRAFUL.FIT — RESPONSIVE STYLESHEET
+   Mobile-first media queries.
+   Breakpoints:
+     xs  — 320px  (small phones)
+     sm  — 480px  (large phones)
+     md  — 768px  (tablets)
+     lg  — 1024px (small desktops / landscape tablets)
+     xl  — 1200px (desktops)
+     2xl — 1440px (wide screens)
+     3xl — 1920px (ultra-wide)
+============================================================ */
+
+
+/* ============================================================
+   XS — 320px
+============================================================ */
+@media (max-width: 320px) {
+  .hero__heading {
+    font-size: 2.8rem;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .hero__actions,
+  .cta__actions {
+    width: 100%;
+  }
+}
+
+
+/* ============================================================
+   SM — max-width: 480px  (small phones)
+============================================================ */
+@media (max-width: 480px) {
+
+  /* Hero */
+  .hero {
+    align-items: flex-start;
+    padding-top: calc(var(--navbar-height) + 24px);
+  }
+
+  .hero__container {
+    padding-block: 40px 48px;
+    gap: 40px;
+  }
+
+  .hero__heading {
+    font-size: 3.25rem;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero__trust {
+    gap: 12px;
+  }
+
+  .contact__social {
+    flex-wrap: wrap;
+  }
+
+  /* Navbar */
+  .navbar__cta {
+    display: none; /* Replaced by mobile menu CTA */
+  }
+}
+
+
+/* ============================================================
+   MD — max-width: 768px  (tablets & phones in landscape)
+============================================================ */
+@media (max-width: 768px) {
+
+  /* Show hamburger, hide desktop nav */
+  .navbar__menu {
+    display: none;
+  }
+
+  .navbar__hamburger {
+    display: flex;
+  }
+
+  .navbar__cta {
+    display: none;
+  }
+
+  /* Hero: stack to single column */
+  .hero__container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  /* On mobile, image comes AFTER text (natural DOM order) */
+  .hero__content {
+    order: 1;
+  }
+
+  .hero__media {
+    order: 2;
+    height: clamp(280px, 55vw, 440px);
+  }
+
+  /* Wider max-width for body text when single column */
+  .hero__body {
+    max-width: 60ch;
+  }
+
+  .hero__trust {
+    gap: 16px;
+  }
+}
+
+
+/* ============================================================
+   MD — min-width: 481px & max-width: 768px  (tablets portrait)
+============================================================ */
+@media (min-width: 481px) and (max-width: 768px) {
+
+  .hero__heading {
+    font-size: clamp(4rem, 9vw, 5.5rem);
+  }
+
+  .hero__media {
+    height: clamp(320px, 50vw, 460px);
+  }
+}
+
+
+/* ============================================================
+   LG — min-width: 1024px  (desktops and tablets landscape)
+============================================================ */
+@media (min-width: 1024px) {
+
+  /* Hero: restore two-column layout */
+  .hero__container {
+    grid-template-columns: 55fr 45fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .hero__content {
+    order: unset;
+  }
+
+  .hero__media {
+    order: unset;
+    height: clamp(520px, 72vh, 760px);
+  }
+}
+
+
+/* ============================================================
+   XL — min-width: 1200px  (full desktop)
+============================================================ */
+@media (min-width: 1200px) {
+
+  .hero__container {
+    gap: 80px;
+  }
+
+  .container {
+    padding-inline: clamp(24px, 3vw, 40px);
+  }
+
+  .hero__body {
+    font-size: 1.0625rem;
+  }
+}
+
+
+/* ============================================================
+   2XL — min-width: 1440px  (wide screens)
+============================================================ */
+@media (min-width: 1440px) {
+
+  :root {
+    --navbar-height: 80px;
+    --section-gap: 160px;
+  }
+
+  .hero__container {
+    padding-block: 80px;
+  }
+
+  .hero__media {
+    height: min(80vh, 820px);
+  }
+}
+
+
+/* ============================================================
+   3XL — min-width: 1920px  (ultra-wide)
+============================================================ */
+@media (min-width: 1920px) {
+
+  :root {
+    --container-max: 1400px;
+  }
+
+  .hero__heading {
+    font-size: 7.5rem;
+  }
+
+  .hero__heading {
+    font-size: 7.5rem;
+  }
+}
+
+
+@media print {
+
+  .navbar,
+  .mobile-menu,
+  .skip-link,
+  .hero__actions {
+    display: none !important;
+  }
+
+  body {
+    color: #000;
+    background: #fff;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 0;
+  }
+}
+
+
+/* ============================================================
+   WHY CHOOSE ME — Responsive
+============================================================ */
+
+/* Tablet: keep 2-col but tighten */
+@media (max-width: 768px) {
+  .why-grid {
+    grid-template-columns: 1fr;
+    gap: var(--sp-3);
+  }
+
+  .why-card {
+    padding: var(--sp-5);
+  }
+
+  .section-header {
+    margin-bottom: var(--sp-8);
+  }
+}
+
+@media (min-width: 480px) and (max-width: 768px) {
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop: 2×2 is default, no override needed */
+
+
+/* ============================================================
+   PROGRAMS — Responsive
+============================================================ */
+
+/* Tablet: 2 columns */
+@media (max-width: 1023px) and (min-width: 600px) {
+  .programs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile: 1 column */
+@media (max-width: 599px) {
+  .programs-grid {
+    grid-template-columns: 1fr;
+    gap: var(--sp-3);
+  }
+
+  .program-card__body {
+    padding: var(--sp-4);
+  }
+}
+
+
+/* ============================================================
+   STATISTICS — Responsive
+============================================================ */
+
+/* Tablet: 2×2 */
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stats-item {
+    border-right: none;
+    border-bottom: 1px solid var(--clr-border);
+    padding: var(--sp-6) var(--sp-4);
+  }
+
+  /* Remove bottom border from last two items in a 2-col grid */
+  .stats-item:nth-child(3),
+  .stats-item:nth-child(4) {
+    border-bottom: none;
+  }
+}
+
+/* Mobile: 1 column */
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-item {
+    border-bottom: 1px solid var(--clr-border);
+    padding: var(--sp-5) var(--sp-4);
+  }
+
+  .stats-item:last-child {
+    border-bottom: none;
+  }
+}
+
+
+/* ============================================================
+   TRANSFORMATIONS — Responsive
+============================================================ */
+
+/* Tablet: 2 columns */
+@media (max-width: 1023px) and (min-width: 600px) {
+  .tf-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile: 1 column, filter scroll */
+@media (max-width: 599px) {
+  .tf-grid {
+    grid-template-columns: 1fr;
+    gap: var(--sp-3);
+  }
+
+  .tf-filters {
+    gap: 6px;
+  }
+
+  .tf-filter-btn {
+    padding: 8px 14px;
+    font-size: 0.75rem;
+  }
+
+  /* Lightbox arrows move inward on tiny screens */
+  .lightbox__arrow--prev { left: 8px; }
+  .lightbox__arrow--next { right: 8px; }
+}
+
+
+/* ============================================================
+   TESTIMONIALS — Responsive
+   The JS slider reads CSS breakpoints via matchMedia;
+   we only override visual sizing here.
+============================================================ */
+
+/* Desktop: arrows have room to sit outside */
+@media (min-width: 1100px) {
+  .tsl-btn--prev { left: -60px; }
+  .tsl-btn--next { right: -60px; }
+}
+
+/* Tablet: show 2 cards — card flex-basis updated by JS */
+@media (max-width: 1099px) and (min-width: 640px) {
+  .tsl-card {
+    flex: 0 0 calc((100% - var(--sp-4)) / 2);
+  }
+
+  /* Arrows stay inside wrapper on tablet */
+  .tsl-btn--prev { left: 0; }
+  .tsl-btn--next { right: 0; }
+
+  .tsl-wrapper {
+    padding-inline: 0;
+  }
+
+  .tsl-track {
+    padding-inline: 0;
+  }
+}
+
+/* Mobile: show 1 card */
+@media (max-width: 639px) {
+  .tsl-card {
+    flex: 0 0 100%;
+  }
+
+  .tsl-btn--prev { left: 0; }
+  .tsl-btn--next { right: 0; }
+
+  .tsl-btn {
+    top: auto;
+    bottom: calc(var(--sp-5) + 24px);
+    transform: none;
+  }
+}
+
+
