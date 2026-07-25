@@ -416,3 +416,51 @@
 }
 
 
+/* ============================================================
+   CERT STRIP — Responsive (Hero section)
+============================================================ */
+@media (max-width: 480px) {
+  .cert-strip {
+    gap: var(--sp-2);
+  }
+
+  .cert-strip__badge {
+    font-size: 0.625rem;
+  }
+}
+
+
+/* ============================================================
+   CERTIFICATIONS SECTION — Responsive
+============================================================ */
+
+/* Tablet: tighten spacing */
+@media (max-width: 768px) {
+  .cert-item {
+    gap: var(--sp-3);
+    padding-bottom: var(--sp-6);
+  }
+
+  .cert-item__header {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+/* Mobile: compress further */
+@media (max-width: 480px) {
+  .cert-timeline::before {
+    left: 9px;
+  }
+
+  .cert-item__marker {
+    width: 19px;
+    height: 19px;
+    min-width: 19px;
+  }
+
+  .cert-item {
+    gap: var(--sp-3);
+    padding-bottom: var(--sp-5);
+  }
+}

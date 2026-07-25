@@ -1337,6 +1337,20 @@ p {
   letter-spacing: 0.03em;
 }
 
+/* Goal badge — rendered by JS */
+.tsl-card__badge {
+  display: inline-block;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--clr-muted);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  padding: 2px 8px;
+  line-height: 1.6;
+}
+
 /* Prev / Next arrow buttons */
 .tsl-btn {
   position: absolute;
@@ -1402,6 +1416,170 @@ p {
 .tsl-dot:focus-visible {
   outline: 2px solid var(--clr-red);
   outline-offset: 2px;
+}
+
+
+
+/* ============================================================
+   HERO — CERTIFICATION STRIP
+   Sits below trust indicators inside .hero__content
+============================================================ */
+.cert-strip {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--clr-border);
+  width: 100%;
+  flex-wrap: wrap;
+
+  animation: heroFadeUp var(--ease-slow) 0.85s both;
+}
+
+.cert-strip__label {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--clr-muted);
+  white-space: nowrap;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+.cert-strip__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.cert-strip__badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--clr-text);
+  white-space: nowrap;
+}
+
+.cert-strip__check {
+  font-size: 0.5625rem;
+  font-weight: 700;
+  color: var(--clr-red);
+  flex-shrink: 0;
+}
+
+
+/* ============================================================
+   CERTIFICATIONS SECTION
+   Timeline layout: vertical line + cards
+============================================================ */
+.certifications {
+  background-color: var(--clr-bg);
+}
+
+/* Timeline wrapper */
+.cert-timeline {
+  max-width: 800px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+}
+
+/* Vertical connecting line */
+.cert-timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 11px; /* aligned with marker centre */
+  width: 1px;
+  background: var(--clr-border);
+  pointer-events: none;
+}
+
+/* Individual certification entry */
+.cert-item {
+  display: flex;
+  gap: var(--sp-5);
+  padding-bottom: var(--sp-8);
+  position: relative;
+}
+
+.cert-item:last-child {
+  padding-bottom: 0;
+}
+
+/* Timeline dot marker */
+.cert-item__marker {
+  width: 23px;
+  height: 23px;
+  min-width: 23px;
+  border-radius: 50%;
+  background: var(--clr-bg);
+  border: 2px solid var(--clr-text);
+  margin-top: 4px;
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  transition: background-color var(--ease-base), border-color var(--ease-base);
+}
+
+.cert-item:hover .cert-item__marker {
+  background: var(--clr-text);
+}
+
+/* Body (text area beside marker) */
+.cert-item__body {
+  flex: 1;
+  padding-top: 2px;
+}
+
+.cert-item__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.cert-item__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--clr-text);
+}
+
+.cert-item__year {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--clr-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cert-item__institution {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--clr-text);
+  margin-bottom: var(--sp-2);
+}
+
+.cert-item__desc {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--clr-muted);
+  max-width: 60ch;
 }
 
 

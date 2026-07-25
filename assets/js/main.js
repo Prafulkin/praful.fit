@@ -771,6 +771,11 @@ document.addEventListener('DOMContentLoaded', () => {
   initRevealObserver();
   initCounters();
   initTransformations();
+
+  // Render testimonial cards from data file before initialising slider
+  if (typeof window.renderTestimonials === 'function') {
+    window.renderTestimonials();
+  }
   initTestimonials();
 
   // New modules for this milestone
