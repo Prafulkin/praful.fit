@@ -945,83 +945,128 @@
 
     <!-- ===== CONTACT ===== -->
     <section class="section contact" id="contact" aria-labelledby="contact-heading">
-      <div class="container contact__container">
-        <div class="contact__left">
-          <div class="section-header left">
-            <span class="section-label">CONTACT</span>
-            <h2 id="contact-heading" class="section-title">Let's Build Your Best Version.</h2>
-            <p class="section-body">Tell me about your goals and I'll help you create a personalized roadmap.</p>
-          </div>
+      <div class="container">
 
-          <ul class="contact__info" aria-label="Contact information">
-            <li><strong>Phone:</strong> <a href="tel:+917020794853">7020 79 4853</a></li>
-            <li><strong>Email:</strong> <a href="mailto:hello@praful.fit">hello@praful.fit</a></li>
-            <li><strong>Location:</strong> Nagpur, Maharashtra</li>
-            <li><strong>Working Hours:</strong> Monday–Saturday · 6 AM – 10 PM</li>
-          </ul>
-
-          <div class="contact__social">
-            <a href="#" aria-label="Instagram (placeholder)">Instagram</a>
-            <a href="#" aria-label="LinkedIn (placeholder)">LinkedIn</a>
-            <a href="#" aria-label="WhatsApp (placeholder)">WhatsApp</a>
-          </div>
+        <div class="section-header reveal">
+          <span class="section-label">CONNECT</span>
+          <h2 id="contact-heading" class="section-title">Let’s Build Your Best Version.</h2>
+          <p class="section-body">
+            Ready to start your transformation? Reach out directly on social media
+            or send a WhatsApp message and I’ll get back to you.
+          </p>
         </div>
 
-        <div class="contact__right">
-          <form id="contact-form" class="contact-form" novalidate>
-            <div class="form-grid">
-              <label for="fullName">Full Name *</label>
-              <input type="text" id="fullName" name="fullName" required />
+        <!-- Social Link Buttons -->
+        <div class="social-links reveal reveal--delay-1" role="list" aria-label="Social media links">
 
-              <label for="email">Email Address *</label>
-              <input type="email" id="email" name="email" required />
-
-              <label for="phone">Phone Number *</label>
-              <input type="tel" id="phone" name="phone" required />
-
-              <label for="age">Age</label>
-              <input type="number" id="age" name="age" min="13" />
-
-              <label for="gender">Gender</label>
-              <select id="gender" name="gender">
-                <option value="">Prefer not to say</option>
-                <option>Male</option>
-                <option>Female</option>
-                <option>Other</option>
-              </select>
-
-              <label for="weight">Current Weight (kg)</label>
-              <input type="number" id="weight" name="weight" step="0.1" />
-
-              <label for="goal">Fitness Goal *</label>
-              <select id="goal" name="goal" required>
-                <option value="">Select goal</option>
-                <option>Fat Loss</option>
-                <option>Muscle Building</option>
-                <option>Body Recomposition</option>
-                <option>Strength</option>
-                <option>General Health</option>
-              </select>
-
-              <label for="experience">Experience Level *</label>
-              <select id="experience" name="experience" required>
-                <option value="">Select level</option>
-                <option>Beginner</option>
-                <option>Intermediate</option>
-                <option>Advanced</option>
-              </select>
+          <!-- Instagram -->
+          <a
+            href="#"
+            class="social-link"
+            role="listitem"
+            aria-label="Follow on Instagram"
+            target="_blank"
+            rel="noopener noreferrer"
+            id="link-instagram"
+          >
+            <span class="social-link__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+            </span>
+            <div class="social-link__text">
+              <span class="social-link__platform">Instagram</span>
+              <span class="social-link__handle">Follow for daily fitness tips</span>
             </div>
+            <span class="social-link__arrow" aria-hidden="true">→</span>
+          </a>
 
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5"></textarea>
-
-            <div class="form-actions">
-              <button type="submit" class="btn btn--primary">Start My Transformation</button>
+          <!-- WhatsApp -->
+          <a
+            href="https://wa.me/917020794853"
+            class="social-link"
+            role="listitem"
+            aria-label="Message on WhatsApp"
+            target="_blank"
+            rel="noopener noreferrer"
+            id="link-whatsapp"
+          >
+            <span class="social-link__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+            </span>
+            <div class="social-link__text">
+              <span class="social-link__platform">WhatsApp</span>
+              <span class="social-link__handle">+91 7020 79 4853</span>
             </div>
+            <span class="social-link__arrow" aria-hidden="true">→</span>
+          </a>
 
-            <div id="form-notice" class="form-notice" role="status" aria-live="polite"></div>
-          </form>
+          <!-- LinkedIn -->
+          <a
+            href="#"
+            class="social-link"
+            role="listitem"
+            aria-label="Connect on LinkedIn"
+            target="_blank"
+            rel="noopener noreferrer"
+            id="link-linkedin"
+          >
+            <span class="social-link__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect x="2" y="9" width="4" height="12"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </span>
+            <div class="social-link__text">
+              <span class="social-link__platform">LinkedIn</span>
+              <span class="social-link__handle">Professional profile</span>
+            </div>
+            <span class="social-link__arrow" aria-hidden="true">→</span>
+          </a>
+
+          <!-- Email -->
+          <a
+            href="mailto:hello@praful.fit"
+            class="social-link"
+            role="listitem"
+            aria-label="Send an email"
+            id="link-email"
+          >
+            <span class="social-link__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </span>
+            <div class="social-link__text">
+              <span class="social-link__platform">Email</span>
+              <span class="social-link__handle">hello@praful.fit</span>
+            </div>
+            <span class="social-link__arrow" aria-hidden="true">→</span>
+          </a>
+
         </div>
+        <!-- /social-links -->
+
+        <!-- Contact details strip -->
+        <ul class="contact-details reveal reveal--delay-2" aria-label="Contact details">
+          <li class="contact-details__item">
+            <span aria-hidden="true">📍</span> Nagpur, Maharashtra
+          </li>
+          <li class="contact-details__item">
+            <span aria-hidden="true">📞</span>
+            <a href="tel:+917020794853">7020 79 4853</a>
+          </li>
+          <li class="contact-details__item">
+            <span aria-hidden="true">🕐</span> Monday–Saturday &middot; 6 AM – 10 PM
+          </li>
+        </ul>
+
       </div>
     </section>
 

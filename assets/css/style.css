@@ -1662,49 +1662,152 @@ p {
 
 
 /* ============================================================
-   20. CONTACT
+   20. CONTACT — SOCIAL LINKS
 ============================================================ */
-.contact__container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--sp-8);
-  align-items: start;
+.contact {
+  background-color: var(--clr-bg);
+  border-top: 1px solid var(--clr-border);
 }
 
-.contact__left { max-width: 420px; }
-.contact__info { margin-top: var(--sp-3); display: grid; gap: 10px; color: var(--clr-text); }
-.contact__info a { color: var(--clr-text); }
-.contact__social { margin-top: var(--sp-4); display: flex; gap: var(--sp-3); }
-.contact__social a { color: var(--clr-muted); font-weight: 600; }
-
-.contact-form { background: transparent; }
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px 16px;
-}
-.form-grid label { font-size: 0.75rem; color: var(--clr-text); }
-.form-grid input,
-.form-grid select,
-.contact-form textarea {
-  width: 100%;
-  min-height: 48px;
-  padding: 10px 12px;
+/* Social link row grid */
+.social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 640px;
+  margin-inline: auto;
+  margin-bottom: var(--sp-8);
   border: 1px solid var(--clr-border);
-  background: var(--clr-bg);
-  border-radius: var(--radius-md);
-  font-size: 0.9375rem;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
 }
 
-.form-grid input:focus-visible,
-.form-grid select:focus-visible,
-.contact-form textarea:focus-visible {
-  outline: none;
-  border-color: var(--clr-text);
-  box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.12);
+/* Individual social link row */
+.social-link {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--clr-bg);
+  color: var(--clr-text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--clr-border);
+  transition:
+    background-color var(--ease-fast),
+    color var(--ease-fast),
+    padding-left var(--ease-base);
+  position: relative;
 }
-.form-actions { margin-top: var(--sp-4); }
-.form-notice { margin-top: var(--sp-3); color: var(--clr-text); font-weight: 600; }
+
+.social-link:last-child {
+  border-bottom: none;
+}
+
+.social-link:hover {
+  background-color: var(--clr-text);
+  color: var(--clr-bg);
+  padding-left: calc(var(--sp-5) + 6px);
+}
+
+.social-link:focus-visible {
+  outline: 2px solid var(--clr-red);
+  outline-offset: -2px;
+}
+
+/* Icon wrapper */
+.social-link__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--clr-border);
+  background: var(--clr-surface);
+  flex-shrink: 0;
+  transition:
+    background-color var(--ease-fast),
+    border-color var(--ease-fast);
+}
+
+.social-link:hover .social-link__icon {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.social-link__icon svg {
+  flex-shrink: 0;
+}
+
+/* Text block */
+.social-link__text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.social-link__platform {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+.social-link__handle {
+  font-size: 0.8125rem;
+  color: var(--clr-muted);
+  letter-spacing: 0.02em;
+  transition: color var(--ease-fast);
+}
+
+.social-link:hover .social-link__handle {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Arrow */
+.social-link__arrow {
+  font-size: 1.25rem;
+  color: var(--clr-muted);
+  flex-shrink: 0;
+  transition:
+    color var(--ease-fast),
+    transform var(--ease-base);
+}
+
+.social-link:hover .social-link__arrow {
+  color: var(--clr-bg);
+  transform: translateX(4px);
+}
+
+/* Contact details strip */
+.contact-details {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-2) var(--sp-6);
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+.contact-details__item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  color: var(--clr-muted);
+}
+
+.contact-details__item a {
+  color: var(--clr-text);
+  font-weight: 500;
+  transition: color var(--ease-fast);
+}
+
+.contact-details__item a:hover {
+  color: var(--clr-muted);
+}
 
 
 /* ============================================================
@@ -1727,8 +1830,6 @@ p {
 @media (max-width: 900px) {
   .cta__inner { flex-direction: column; text-align: center; }
   .cta__copy { max-width: 100%; }
-  .contact__container { grid-template-columns: 1fr; }
-  .form-grid { grid-template-columns: 1fr; }
   .footer__container { flex-direction: column; gap: var(--sp-4); }
 }
 
