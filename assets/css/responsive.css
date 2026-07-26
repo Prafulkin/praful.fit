@@ -369,6 +369,63 @@
 
 
 /* ============================================================
+   STORY MODAL — Responsive
+============================================================ */
+
+/* Mobile: panel slides up from the bottom, full width */
+@media (max-width: 599px) {
+  .story-modal {
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .story-modal__panel {
+    width: 100%;
+    height: auto;
+    max-height: 92dvh;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    transform: translateY(40px);
+  }
+
+  .story-modal.is-open .story-modal__panel {
+    transform: translateY(0);
+  }
+
+  .story-modal__media {
+    aspect-ratio: 16 / 9;
+  }
+
+  .story-modal__body {
+    padding: 20px 20px 32px;
+  }
+}
+
+/* Tablet: panel still slides in from right, but slightly narrower */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .story-modal__panel {
+    width: min(420px, 90vw);
+  }
+}
+
+/* Info strip: prevent text overflow on very small cards */
+@media (max-width: 400px) {
+  .tf-card__info {
+    padding: 12px 14px 14px;
+    gap: 8px;
+  }
+
+  .tf-card__goal,
+  .tf-card__duration {
+    font-size: 0.6875rem;
+  }
+
+  .tf-card__result {
+    font-size: 0.8125rem;
+  }
+}
+
+
+/* ============================================================
    TESTIMONIALS — Responsive
    The JS slider reads CSS breakpoints via matchMedia;
    we only override visual sizing here.

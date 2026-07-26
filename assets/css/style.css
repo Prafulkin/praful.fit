@@ -1094,31 +1094,113 @@ p {
   line-height: 1;
 }
 
-/* Card info strip */
+/* ====================================================
+   Card information strip — premium 2-row layout
+   Row 1: Goal (left) | Duration (center) | Result (right)
+   Row 2: View Story → CTA (left)
+==================================================== */
 .tf-card__info {
-  padding: var(--sp-2) var(--sp-3);
+  padding: 16px 20px 18px;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+  background: #ffffff;
+  border-top: 1px solid #ececec;
+  /* Border-radius matches the card — bottom corners only */
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  transition: border-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Row 1: three data points */
+.tf-card__info-row--primary {
+  display: flex;
+  align-items: baseline;
   justify-content: space-between;
   gap: var(--sp-2);
 }
 
+/* Row 2: CTA */
+.tf-card__info-row--secondary {
+  display: flex;
+  align-items: center;
+}
+
+/* Goal label — uppercase, bold, left-aligned */
 .tf-card__goal {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--clr-text);
+  flex: 0 0 auto;
 }
 
-.tf-card__meta {
-  font-size: 0.8125rem;
+/* Duration — muted, centered */
+.tf-card__duration {
+  font-size: 0.75rem;
+  font-weight: 400;
   color: var(--clr-muted);
+  letter-spacing: 0.03em;
+  text-align: center;
+  flex: 1;
 }
 
-.tf-card__meta strong {
+/* Result — bold, dark, right-aligned */
+.tf-card__result {
+  font-size: 0.875rem;
+  font-weight: 700;
   color: var(--clr-text);
-  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: right;
+  flex: 0 0 auto;
+}
+
+/* View Story CTA */
+.tf-card__story-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--clr-text);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+  line-height: 1.4;
+  transition: color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Animated underline */
+.tf-card__story-cta::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--clr-text);
+  transition: width 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tf-card__story-cta:hover::after,
+.tf-card__story-cta:focus-visible::after {
+  width: 100%;
+}
+
+.tf-card__story-cta:focus-visible {
+  outline: 2px solid var(--clr-red);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Hover state: entire strip border darkens + card lifts */
+.tf-card:hover .tf-card__info,
+.tf-card:focus-visible .tf-card__info {
+  border-color: #c8c8c8;
 }
 
 /* ---- Lightbox ---- */
@@ -1232,6 +1314,173 @@ p {
 
 .lightbox__arrow--prev { left: 20px; }
 .lightbox__arrow--next { right: 20px; }
+
+
+/* ============================================================
+   16b. STORY MODAL
+   Slides in from the right on desktop, from the bottom on mobile.
+   Contains: image | goal | duration | result | story text | CTA
+============================================================ */
+.story-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2100;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 300ms cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.story-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Dark backdrop */
+.story-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* Sliding panel */
+.story-modal__panel {
+  position: relative;
+  z-index: 1;
+  width: min(480px, 100vw);
+  height: 100%;
+  max-height: 100dvh;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  transform: translateX(40px);
+  transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  overscroll-behavior: contain;
+}
+
+.story-modal.is-open .story-modal__panel {
+  transform: translateX(0);
+}
+
+/* Close button */
+.story-modal__close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--clr-surface);
+  color: var(--clr-text);
+  font-size: 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--clr-border);
+  transition: background-color var(--ease-fast), border-color var(--ease-fast);
+}
+
+.story-modal__close:hover {
+  background: var(--clr-border);
+}
+
+.story-modal__close:focus-visible {
+  outline: 2px solid var(--clr-red);
+  outline-offset: 2px;
+}
+
+/* Image — fills top portion of panel */
+.story-modal__media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--clr-surface);
+}
+
+.story-modal__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* Body content */
+.story-modal__body {
+  padding: 28px 28px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  flex: 1;
+}
+
+/* Meta row: goal + stats */
+.story-modal__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.story-modal__goal {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--clr-muted);
+}
+
+/* Stats row */
+.story-modal__stats {
+  display: flex;
+  gap: var(--sp-5);
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--clr-border);
+}
+
+.story-modal__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.story-modal__stat-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--clr-muted);
+}
+
+.story-modal__stat-value {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1;
+  color: var(--clr-text);
+  letter-spacing: 0.02em;
+}
+
+/* Story text */
+.story-modal__text {
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  color: var(--clr-muted);
+  flex: 1;
+}
+
+/* CTA button */
+.story-modal__cta {
+  align-self: flex-start;
+  margin-top: auto;
+}
 
 
 /* ============================================================
@@ -1638,31 +1887,37 @@ p {
 ============================================================ */
 .accordion { max-width: 860px; margin-inline: auto; }
 .accordion__item { border-top: 1px solid var(--clr-border); }
+
+/* Reset h3 heading styles inside accordion — prevents Bebas Neue from applying */
+.accordion__item h3 {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: normal;
+  color: var(--clr-text);
+}
+
 .accordion__button {
   width: 100%;
   text-align: left;
   padding: 22px 16px 22px 12px;
   border-radius: var(--radius-md);
-
-  /* Override h3 Bebas Neue — questions must use body font */
   font-family: var(--font-body);
   font-size: 1.0625rem;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.5;
   letter-spacing: -0.01em;
-
   background: transparent;
   color: var(--clr-text);
   border: none;
   cursor: pointer;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--sp-3);
 }
 
-/* Expand/collapse indicator */
 .accordion__button::after {
   content: '+';
   font-size: 1.375rem;

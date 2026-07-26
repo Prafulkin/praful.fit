@@ -357,15 +357,19 @@ function initCounters() {
 
 
 /* ============================================================
-   MODULE 6: TRANSFORMATIONS — FILTER + LIGHTBOX
+   MODULE 6: TRANSFORMATIONS — FILTER + LIGHTBOX + STORY MODAL
+   - Dynamic cards are rendered by transformations.js first
    - Filter buttons toggle gallery cards by data-category
-   - Lightbox opens on card click/Enter/Space
-   - Keyboard: ESC closes, ← → navigates
-   - Click on backdrop closes
+   - Lightbox opens when the image overlay (+) is clicked
+   - Story modal opens when "View Story →" CTA is clicked
+   - Keyboard: ESC closes both, ← → navigates lightbox
+   - Click on backdrop closes the active modal
 ============================================================ */
 function initTransformations() {
   const filterBtns = qsa('.tf-filter-btn');
-  const cards      = qsa('.tf-card');
+  const grid       = qs('#tf-grid');
+
+  // ---- Lightbox elements ----
   const lightbox   = qs('#lightbox');
   const lbImg      = qs('#lightbox-img');
   const lbCaption  = qs('#lightbox-caption');
@@ -374,14 +378,32 @@ function initTransformations() {
   const lbNext     = qs('#lightbox-next');
   const lbBackdrop = qs('#lightbox-backdrop');
 
-  if (!filterBtns.length || !lightbox) return;
+  // ---- Story modal elements ----
+  const storyModal     = qs('#story-modal');
+  const smClose        = qs('#story-modal-close');
+  const smBackdrop     = qs('#story-modal-backdrop');
+  const smImg          = qs('#story-modal-img');
+  const smGoal         = qs('#story-modal-goal');
+  const smDuration     = qs('#story-modal-duration');
+  const smResult       = qs('#story-modal-result');
+  const smText         = qs('#story-modal-text');
+
+  if (!filterBtns.length || !lightbox || !grid) return;
+
+  // ---- Live card list (re-queried after render) ----
+  function getCards() {
+    return qsa('.tf-card', grid);
+  }
+
+  function getVisibleCards() {
+    return getCards().filter((c) => !c.classList.contains('is-hidden'));
+  }
 
   // ---- Filter ----
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const filter = btn.dataset.filter;
 
-      // Update button states
       filterBtns.forEach((b) => {
         b.classList.remove('is-active');
         b.setAttribute('aria-pressed', 'false');
@@ -389,8 +411,7 @@ function initTransformations() {
       btn.classList.add('is-active');
       btn.setAttribute('aria-pressed', 'true');
 
-      // Show / hide cards
-      cards.forEach((card) => {
+      getCards().forEach((card) => {
         const match = filter === 'all' || card.dataset.category === filter;
         card.classList.toggle('is-hidden', !match);
       });
@@ -398,12 +419,8 @@ function initTransformations() {
   });
 
   // ---- Lightbox ----
-  let activeCards = []; // visible, non-hidden cards
+  let activeCards = [];
   let currentIdx  = 0;
-
-  function getVisibleCards() {
-    return cards.filter((c) => !c.classList.contains('is-hidden'));
-  }
 
   function openLightbox(card) {
     activeCards = getVisibleCards();
@@ -422,14 +439,15 @@ function initTransformations() {
   }
 
   function showSlide(idx) {
-    const card   = activeCards[idx];
-    const img    = qs('.tf-card__img', card);
-    const goal   = qs('.tf-card__goal', card);
-    const meta   = qs('.tf-card__meta', card);
+    const card  = activeCards[idx];
+    const img   = qs('.tf-card__img', card);
+    const goal  = qs('.tf-card__goal', card);
+    const dur   = qs('.tf-card__duration', card);
+    const res   = qs('.tf-card__result', card);
 
     lbImg.src = img.src.replace('w=600', 'w=1400').replace('q=75', 'q=85');
     lbImg.alt = img.alt;
-    lbCaption.textContent = `${goal.textContent}  ·  ${meta.textContent}`;
+    lbCaption.textContent = `${goal.textContent}  ·  ${dur.textContent}  ·  ${res.textContent}`;
 
     lbPrev.style.display = activeCards.length > 1 ? 'flex' : 'none';
     lbNext.style.display = activeCards.length > 1 ? 'flex' : 'none';
@@ -440,31 +458,99 @@ function initTransformations() {
     showSlide(currentIdx);
   }
 
-  // Open on card click
-  cards.forEach((card) => {
-    card.addEventListener('click', () => openLightbox(card));
-
-    // Keyboard: Enter or Space opens lightbox
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openLightbox(card);
-      }
-    });
-  });
-
   lbClose.addEventListener('click', closeLightbox);
   lbBackdrop.addEventListener('click', closeLightbox);
   lbPrev.addEventListener('click', () => navigate(-1));
   lbNext.addEventListener('click', () => navigate(1));
 
-  // Keyboard inside lightbox
+  // ---- Story Modal ----
+  function openStoryModal(data) {
+    if (!storyModal) return;
+    smImg.src       = data.image.replace('w=600', 'w=900').replace('q=75', 'q=85');
+    smImg.alt       = data.alt;
+    smGoal.textContent     = data.goal;
+    smDuration.textContent = data.duration;
+    smResult.textContent   = data.result;
+    smText.textContent     = data.story;
+
+    storyModal.classList.add('is-open');
+    storyModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    smClose.focus();
+  }
+
+  function closeStoryModal() {
+    if (!storyModal) return;
+    storyModal.classList.remove('is-open');
+    storyModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  if (smClose)    smClose.addEventListener('click', closeStoryModal);
+  if (smBackdrop) smBackdrop.addEventListener('click', closeStoryModal);
+
+  // ---- Delegate click events on the grid ----
+  grid.addEventListener('click', (e) => {
+    // View Story CTA — stop propagation so card overlay doesn't open
+    const ctaBtn = e.target.closest('.tf-card__story-cta');
+    if (ctaBtn) {
+      e.stopPropagation();
+      const id   = ctaBtn.dataset.id;
+      const data = (window.transformations || []).find((t) => t.id === id);
+      if (data) openStoryModal(data);
+      return;
+    }
+
+    // Image overlay — open lightbox
+    const overlay = e.target.closest('.tf-card__overlay');
+    if (overlay) {
+      const card = overlay.closest('.tf-card');
+      if (card) openLightbox(card);
+      return;
+    }
+
+    // Full card keyboard / click for accessibility (but NOT the info strip area)
+    const card = e.target.closest('.tf-card');
+    if (card && !e.target.closest('.tf-card__info')) {
+      openLightbox(card);
+    }
+  });
+
+  // Keyboard on individual cards (Enter/Space opens lightbox unless focus is on CTA)
+  grid.addEventListener('keydown', (e) => {
+    const card = e.target.closest('.tf-card');
+    if (!card) return;
+
+    // If the focused element is the story CTA, let Enter/Space trigger natively
+    if (e.target.classList.contains('tf-card__story-cta')) return;
+
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openLightbox(card);
+    }
+  });
+
+  // ---- Global keyboard shortcuts ----
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (storyModal && storyModal.classList.contains('is-open')) {
+        closeStoryModal();
+        return;
+      }
+      if (lightbox.classList.contains('is-open')) closeLightbox();
+    }
     if (!lightbox.classList.contains('is-open')) return;
-    if (e.key === 'Escape')     closeLightbox();
     if (e.key === 'ArrowLeft')  navigate(-1);
     if (e.key === 'ArrowRight') navigate(1);
   });
+
+  // ---- Story modal CTA closes modal + scrolls to contact ----
+  const smCta = qs('#story-modal-cta');
+  if (smCta) {
+    smCta.addEventListener('click', () => {
+      closeStoryModal();
+    });
+  }
 }
 
 
@@ -768,15 +854,25 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavbar();
   initMobileMenu();
   initSmoothScroll();
-  initRevealObserver();
   initCounters();
+
+  // Render data-driven sections BEFORE initRevealObserver()
+  // so all dynamic .reveal elements are in the DOM when the IO starts.
+
+  // Transformation cards
+  if (typeof window.renderTransformations === 'function') {
+    window.renderTransformations();
+  }
   initTransformations();
 
-  // Render testimonial cards from data file before initialising slider
+  // Testimonial cards
   if (typeof window.renderTestimonials === 'function') {
     window.renderTestimonials();
   }
   initTestimonials();
+
+  // Observe all .reveal elements (static + dynamic)
+  initRevealObserver();
 
   // New modules for this milestone
   initFAQAccordion();
